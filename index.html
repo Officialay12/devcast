@@ -2,60 +2,57 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Devcast — streaming built for developers</title>
     <meta name="description"
-        content="Live coding, talks, and pair sessions with code-aware chat, repo links, and diff view. Join the founding waitlist." />
-    <meta property="og:title" content="Devcast — streaming built for developers" />
-    <meta property="og:description" content="Not another general streaming app with a dev filter bolted on." />
-    <meta property="og:type" content="website" />
+        content="Live coding, talks, and pair sessions with code-aware chat, repo links, and diff view. Join the founding waitlist.">
+    <meta property="og:title" content="Devcast — streaming built for developers">
+    <meta property="og:description" content="Not another general streaming app with a dev filter bolted on.">
+    <meta property="og:type" content="website">
     <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%230B0F14%22/><text x=%2250%22 y=%2266%22 font-size=%2258%22 fill=%22%23FFB86B%22 text-anchor=%22middle%22 font-family=%22monospace%22>&gt;</text></svg>" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%230B0F14%22/><text x=%2250%22 y=%2266%22 font-size=%2258%22 fill=%22%23FFB86B%22 text-anchor=%22middle%22 font-family=%22monospace%22>&gt;</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap"
-        rel="stylesheet" />
-    <link rel="stylesheet" href="style.css" />
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="loading">
 
-    <!-- PRELOADER -->
     <div id="preloader">
-        <div class="preloader-inner">
-            <div class="preloader-icon">
-                <svg viewBox="0 0 100 100" width="60" height="60">
-                    <rect x="10" y="10" width="80" height="80" rx="14" fill="#131920" stroke="#263140"
-                        stroke-width="2" />
-                    <text x="50" y="68" font-size="52" fill="#FFB86B" text-anchor="middle" font-family="monospace"
-                        font-weight="700">&gt;</text>
-                </svg>
+        <div class="pre-box">
+            <div class="pre-line" data-step="0"><span>connecting to devcast.live</span><span class="ok">✓</span></div>
+            <div class="pre-line" data-step="1"><span>loading founding member perks</span><span class="ok">✓</span>
             </div>
-            <div class="preloader-text">Dev<span>cast</span></div>
-            <div class="preloader-dots">
-                <div class="preloader-dot"></div>
-                <div class="preloader-dot"></div>
-                <div class="preloader-dot"></div>
+            <div class="pre-line" data-step="2"><span>starting session</span><span class="ok">✓</span></div>
+            <div class="pre-bar-track">
+                <div class="pre-bar-fill" id="pre-bar"></div>
             </div>
-            <div class="preloader-bar">
-                <div class="preloader-bar-fill"></div>
-            </div>
-            <div class="preloader-status">Loading...</div>
+            <div class="pre-pct" id="pre-pct">0%</div>
         </div>
     </div>
 
-    <div class="wrap" id="main-content">
+    <div class="wrap">
 
         <header>
             <div class="logo">Dev<span>cast</span></div>
-            <nav>
+            <nav class="desktop-nav">
                 <a href="#why">Why</a>
                 <a href="#features">What's inside</a>
                 <a href="#faq">FAQ</a>
                 <a href="#join" class="nav-cta">Join waitlist</a>
             </nav>
+            <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
         </header>
+
+        <nav class="mobile-nav" id="mobile-nav">
+            <a href="#why">Why</a>
+            <a href="#features">What's inside</a>
+            <a href="#faq">FAQ</a>
+            <a href="#join">Join waitlist</a>
+        </nav>
 
         <section class="hero in">
             <div class="live-badge"><span class="dot"></span>IN DEVELOPMENT — FOUNDING MEMBERS SHAPE THE ROADMAP</div>
@@ -74,7 +71,7 @@
             </div>
 
             <form class="waitlist" id="wl-form">
-                <input type="email" id="wl-email" placeholder="you@gmail.com" required />
+                <input type="email" id="wl-email" placeholder="you@gmail.com" required>
                 <button class="cta" type="submit">Get founding access</button>
             </form>
             <p class="wl-note" id="wl-note">No spam. One email when we open the doors.</p>
@@ -83,7 +80,7 @@
 
         <section class="why" id="why">
             <div class="eyebrow">THE PROBLEM</div>
-            <h2>Twitch was never built for this</h2>
+            <h2>General-purpose Streaming Platforms were never built for this</h2>
             <p>Generic streaming platforms treat a livestream of you debugging a race condition the same as a livestream
                 of anything else. No repo context, no code-aware chat, no way for viewers to jump to the exact line
                 you're talking about. Devcast is built around the actual unit of a dev stream: the code.</p>
@@ -95,18 +92,32 @@
             <p class="lead">Switch between them mid-session start live, save to library, keep collaborating.</p>
             <div class="panel-grid">
                 <div class="panel">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <circle cx="12" cy="12" r="9" />
+                        <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none" />
+                    </svg>
                     <div class="tag">01 / LIVE</div>
                     <h3>Live streams</h3>
                     <p>Coding sessions, hackathons, and talks with GitHub repo linking and live diff view built into
                         the player.</p>
                 </div>
                 <div class="panel">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                        <path d="M3 9h18" />
+                    </svg>
                     <div class="tag">02 / LIBRARY</div>
                     <h3>On-demand</h3>
                     <p>Every stream becomes a searchable VOD, indexed by the commits and topics covered not just a
                         timestamp scrubber.</p>
                 </div>
                 <div class="panel">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <circle cx="8" cy="9" r="3" />
+                        <circle cx="17" cy="9" r="3" />
+                        <path d="M2 20c0-3 3-5 6-5s6 2 6 5" />
+                        <path d="M13 15c3 0 6 2 6 5" />
+                    </svg>
                     <div class="tag">03 / COLLAB</div>
                     <h3>Pair sessions</h3>
                     <p>Screen-share and pair-program directly in-platform, then flip a switch and broadcast the session
@@ -154,7 +165,7 @@
             <h2>Founding access is limited to early sign-ups</h2>
             <p>One email, no spam, when we open the doors.</p>
             <form class="waitlist" id="wl-form-2">
-                <input type="email" id="wl-email-2" placeholder="you@gmail.com" required />
+                <input type="email" id="wl-email-2" placeholder="you@gmail.com" required>
                 <button class="cta" type="submit">Get founding access</button>
             </form>
         </section>
